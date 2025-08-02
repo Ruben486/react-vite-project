@@ -1,46 +1,70 @@
+import { Suspense } from "react";
 import { BrowserRouter, Routes, Route, NavLink, Navigate } from "react-router";
+import { routes } from "./routes";
 import logo from "../../logo.svg";
+//import { LazyPage1, LazyPage2, LazyPage3 } from "../01-lazyload/pages";
 
 export const Navigation = () => {
+  const defaultToRoute = routes[0].to;
   return (
-    <BrowserRouter>
-      <div className="main-layout">
-        <nav>
-          <img src={logo} alt="React Logo" />
-          <ul>
-            <li>
+    <Suspense fallback={<span>cargando...</span>}>
+      <BrowserRouter>
+        <div className="main-layout">
+          <nav>
+            <img src={logo} alt="React Logo" />
+            <ul>
+              {routes.map(({ to, name }) => (
+                <li key={to}>
+                  <NavLink
+                    to={to}
+                    className={({ isActive }) => (isActive ? "nav-active" : "")}
+                  >
+                    {name}
+                  </NavLink>
+                </li>
+              ))}
+              {/* <li>
               <NavLink
-                to="/home"
-                className={({ isActive }) => (isActive ? "nav-active" : "")}
+              to="/lazy1"
+              className={({ isActive }) => (isActive ? "nav-active" : "")}
               >
-                Home
+              Lazy Page 1
               </NavLink>
-            </li>
-            <li>
+              </li>
+              <li>
               <NavLink
-                to="/about"
-                className={({ isActive }) => (isActive ? "nav-active" : "")}
+              to="/lazy2"
+              className={({ isActive }) => (isActive ? "nav-active" : "")}
               >
-                About
+              Lazy Page 2
               </NavLink>
-            </li>
-            <li>
+              </li>
+              <li>
               <NavLink
-                to="/users"
-                className={({ isActive }) => (isActive ? "nav-active" : "")}
+              to="/lazy3"
+              className={({ isActive }) => (isActive ? "nav-active" : "")}
               >
-                Users
+              Lazy Page 3
               </NavLink>
-            </li>
-          </ul>
-        </nav>
-        <Routes>
-          <Route path="/home" element={<h1>Home Page</h1>} />
-          <Route path="/about" element={<h1>About Page</h1>} />
-          <Route path="/users" element={<h1>Users Page</h1>} />
-          <Route path="/*" element={<Navigate to="/home" replace />} />
-        </Routes>
-      </div>
-    </BrowserRouter>
+              </li> */}
+            </ul>
+          </nav>
+
+          <Routes>
+            {routes.map(({ path, Component }) => (
+              <Route key={path} path={path} element={<Component />} />
+            ))}
+            ;
+            {/* <Route path="/lazy1" element={<LazyPage1 />} />
+          <Route path="/lazy2" element={<LazyPage2 />} />
+          <Route path="/lazy3" element={<LazyPage3 />} /> */}
+            <Route
+              path="/*"
+              element={<Navigate to={defaultToRoute} replace />}
+            />
+          </Routes>
+        </div>
+      </BrowserRouter>
+    </Suspense>
   );
 };
