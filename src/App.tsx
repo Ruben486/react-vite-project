@@ -1,9 +1,9 @@
-import { Navigation } from "./routes/Navigation"
+import { AppNavigation } from "./routes/Navigation";
 
 export const App = () => {
   return (
     <>
-      <Navigation />
+      <AppNavigation />
     </>
   )
 }
