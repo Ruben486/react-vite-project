@@ -22,18 +22,18 @@ export const AppNavigation = () => {
             </li>
             <li>
               <NavLink
-                to="/about"
-                className={({ isActive }) => (isActive ? "nav-active" : "")}
-              >
-                About
-              </NavLink>
-            </li>
-            <li>
-              <NavLink
                 to="/user"
                 className={({ isActive }) => (isActive ? "nav-active" : "")}
               >
                 Users
+              </NavLink>
+            </li>
+            <li>
+              <NavLink
+                to="/about"
+                className={({ isActive }) => (isActive ? "nav-active" : "")}
+              >
+                About
               </NavLink>
             </li>
           </ul>
